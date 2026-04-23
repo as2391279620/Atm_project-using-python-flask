@@ -1,0 +1,132 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Security Settings | ASNVS Banking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        .security-container {
+            max-width: 500px;
+            margin: 0 auto;
+        }
+        .pin-input {
+            letter-spacing: 0.5rem;
+            font-size: 1.5rem;
+            text-align: center;
+            font-family: 'Outfit', sans-serif;
+        }
+        .security-header {
+            text-align: center;
+            margin-bottom: 2rem;
+        }
+        .security-icon {
+            width: 64px;
+            height: 64px;
+            background: rgba(59, 130, 246, 0.1);
+            color: var(--accent-blue);
+            border-radius: 50%;
+            display: flex;
+            margin: 4rem auto;
+            padding: 3rem;
+            background: rgba(15, 23, 42, 0.9);
+        }
+        .security-tip {
+            background: rgba(59, 130, 246, 0.05);
+            border: 1px solid rgba(59, 130, 246, 0.1);
+            padding: 1.25rem;
+            border-radius: 12px;
+            margin-top: 2rem;
+        }
+    </style>
+</head>
+<body>
+
+    <!-- Sidebar -->
+    <aside class="sidebar">
+        <div class="brand">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="ASNVS Logo">
+            <span class="brand-name">ASNVS</span>
+        </div>
+        <ul class="nav-menu">
+            <li class="nav-item"><a href="/dashboard" class="nav-link"><i class="fas fa-th-large"></i> Dashboard</a></li>
+            <li class="nav-item"><a href="/transactions" class="nav-link"><i class="fas fa-history"></i> Activity History</a></li>
+            <li class="nav-item"><a href="/transfer" class="nav-link"><i class="fas fa-exchange-alt"></i> Transfer Funds</a></li>
+            <li class="nav-item"><a href="/profile" class="nav-link"><i class="fas fa-user-circle"></i> User Profile</a></li>
+            <li class="nav-item"><a href="/change-pin" class="nav-link active"><i class="fas fa-shield-alt"></i> Security Center</a></li>
+            <li class="nav-item"><a href="/admin" class="nav-link"><i class="fas fa-user-shield"></i> Administration</a></li>
+        </ul>
+        <div style="margin-top: auto;">
+            <a href="/logout" class="nav-link" style="color: #ef4444;"><i class="fas fa-power-off"></i> Terminate Protocol</a>
+        </div>
+    </aside>
+
+    <div class="main-wrapper">
+        <header class="top-nav">
+            <div>
+                <h1 style="font-size: 2rem;">Security Console</h1>
+                <p style="color: var(--text-muted);">Manage authentication tokens for Node: {{ session.username }}</p>
+            </div>
+        </header>
+
+        <div class="security-container">
+            {% with messages = get_flashed_messages() %}
+                {% if messages %}
+                    {% for message in messages %}
+                        {% set is_success = 'Successfully' in message %}
+                        <div style="background: {{ 'rgba(16, 185, 129, 0.1)' if is_success else 'rgba(239, 68, 68, 0.1)' }}; color: {{ '#34d399' if is_success else '#fca5a5' }}; padding: 1rem; border-radius: var(--radius); margin-bottom: 2rem; border: 1px solid {{ 'rgba(16, 185, 129, 0.2)' if is_success else 'rgba(239, 68, 68, 0.2)' }};">
+                            <i class="fas {{ 'fa-circle-check' if is_success else 'fa-circle-exclamation' }}" style="margin-right: 8px;"></i> {{ message }}
+                        </div>
+                    {% endfor %}
+                {% endif %}
+            {% endwith %}
+
+            <div class="glass-card" style="padding: 3rem;">
+                <div class="security-header">
+                    <div class="security-icon">
+                        <i class="fas fa-key"></i>
+                    </div>
+                    <h2 style="font-family: 'Outfit'; font-weight: 800; color: var(--text-main);">Update Master PIN</h2>
+                    <p style="color: var(--text-muted); font-size: 0.875rem; margin-top: 0.5rem;">Synchronize your security credentials with the ASNVS vault.</p>
+                </div>
+
+                <form method="POST">
+                    <div class="form-group">
+                        <label class="form-label">Current Authentication Key</label>
+                        <input class="form-input pin-input" type="password" name="old" placeholder="****" required maxlength="6">
+                    </div>
+
+                    <div style="height: 1px; background: var(--border); margin: 2rem 0;"></div>
+
+                    <div class="form-group">
+                        <label class="form-label">New Sequence</label>
+                        <input class="form-input pin-input" type="password" name="new" placeholder="****" required maxlength="6">
+                    </div>
+
+                    <div class="form-group">
+                        <label class="form-label">Confirm Sequence</label>
+                        <input class="form-input pin-input" type="password" name="confirm" placeholder="****" required maxlength="6">
+                    </div>
+
+                    <button type="submit" class="btn btn-primary" style="width: 100%; padding: 1rem; font-weight: 700; margin-top: 1rem;">
+                        Rotate Keys <i class="fas fa-rotate" style="margin-left: 8px;"></i>
+                    </button>
+                    
+                    <div style="margin-top: 1.5rem; text-align: center;">
+                        <p style="color: var(--text-muted); font-size: 0.75rem; display: flex; align-items: center; justify-content: center; gap: 6px;">
+                            <i class="fas fa-info-circle" style="color: var(--accent-blue);"></i> 
+                            PIN rotation is required every 90 days as per protocol.
+                        </p>
+                    </div>
+                </form>
+            </div>
+        </div>
+    </div>
+
+</body>
+</html>
+
+
+</body>
+</html>

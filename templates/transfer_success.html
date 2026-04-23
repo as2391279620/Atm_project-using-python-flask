@@ -1,0 +1,123 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Transaction Confirmed | ASNVS Banking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            background: radial-gradient(circle at top right, #1e293b, #0f172a);
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 2rem;
+        }
+        .success-hero {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .success-icon-large {
+            width: 100px;
+            height: 100px;
+            background: linear-gradient(135deg, #3b82f6, #2563eb);
+            color: white;
+            border-radius: 50%;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            font-size: 3rem;
+            margin: 0 auto 1.5rem;
+            box-shadow: 0 0 30px rgba(59, 130, 246, 0.4);
+            animation: bounceIn 0.8s cubic-bezier(0.68, -0.55, 0.265, 1.55);
+        }
+        @keyframes bounceIn {
+            0% { transform: scale(0); opacity: 0; }
+            50% { transform: scale(1.2); }
+            100% { transform: scale(1); opacity: 1; }
+        }
+        .receipt-card {
+            background: rgba(255, 255, 255, 0.03);
+            border: 1px solid rgba(255, 255, 255, 0.08);
+            border-radius: 16px;
+            padding: 2rem;
+            margin-bottom: 2.5rem;
+        }
+        .receipt-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 0;
+            border-bottom: 1px solid rgba(255, 255, 255, 0.05);
+        }
+        .receipt-row:last-child { border-bottom: none; }
+        .receipt-label {
+            font-size: 0.85rem;
+            color: #94a3b8;
+            font-weight: 600;
+        }
+        .receipt-value {
+            font-size: 1rem;
+            color: white;
+            font-weight: 700;
+        }
+        .receipt-value.amount {
+            font-size: 1.5rem;
+            color: #60a5fa;
+            font-family: 'Outfit';
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card" style="max-width: 500px; width: 100%; padding: 3.5rem 2.5rem; background: rgba(15, 23, 42, 0.8); backdrop-filter: blur(20px); border: 1px solid rgba(255, 255, 255, 0.1);">
+        <div class="success-hero">
+            <div class="success-icon-large">
+                <i class="fas fa-paper-plane"></i>
+            </div>
+            <h1 style="font-family: 'Outfit'; font-weight: 800; color: white; font-size: 2rem;">valuation transferred</h1>
+            <p style="color: #94a3b8; margin-top: 0.5rem;">The transaction has been successfully committed to the ledger.</p>
+        </div>
+
+        <div class="receipt-card">
+            <div class="receipt-row">
+                <span class="receipt-label">Valuation Delta</span>
+                <span class="receipt-value amount">₹{{ "%.2f"|format(transfer.amount) }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Target Recipient</span>
+                <span class="receipt-value" style="color: #60a5fa;">{{ transfer.recipient_name }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Signal Relay (Phone)</span>
+                <span class="receipt-value">{{ transfer.recipient_phone }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Origin Entity</span>
+                <span class="receipt-value">{{ transfer.sender_name }}</span>
+            </div>
+            <div class="receipt-row">
+                <span class="receipt-label">Commit Timestamp</span>
+                <span class="receipt-value" style="font-size: 0.85rem;">{{ transfer.date }}</span>
+            </div>
+        </div>
+
+        <div class="btn-group" style="display: flex; flex-direction: column; gap: 1rem;">
+            <a href="/dashboard" class="btn btn-primary" style="width: 100%; padding: 1.25rem; font-size: 1.1rem; font-weight: 800; border-radius: 12px; display: flex; align-items: center; justify-content: center; gap: 12px;">
+                Secure Overview <i class="fas fa-house"></i>
+            </a>
+            <a href="/transfer" class="btn" style="width: 100%; padding: 1.25rem; font-size: 1rem; font-weight: 700; color: #94a3b8; text-decoration: none; text-align: center; border: 1px solid rgba(255, 255, 255, 0.1); border-radius: 12px;">
+                New Payment Sequence
+            </a>
+        </div>
+
+        <div style="margin-top: 2rem; text-align: center;">
+            <p style="color: #475569; font-size: 0.75rem; letter-spacing: 1px; font-weight: 600;">
+                REFERENCE ID: TXN-{{ transfer.date|replace(' ', '')|replace(',', '')|replace(':', '') }}
+            </p>
+        </div>
+    </div>
+
+</body>
+</html>

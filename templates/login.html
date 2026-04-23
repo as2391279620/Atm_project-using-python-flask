@@ -1,0 +1,137 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Secure Access | ASNVS Banking</title>
+    <link rel="stylesheet" href="{{ url_for('static', filename='css/style.css') }}">
+    <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+    <style>
+        body {
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            height: 100vh;
+            margin: 0;
+            overflow: hidden;
+        }
+        .login-card {
+            width: 100%;
+            max-width: 440px;
+            padding: 3.5rem;
+            animation: slideInUp 0.7s cubic-bezier(0.16, 1, 0.3, 1);
+            position: relative;
+            background: rgba(15, 23, 42, 0.95); /* More opaque for contrast */
+        }
+        @keyframes slideInUp {
+            from { opacity: 0; transform: translateY(30px); }
+            to { opacity: 1; transform: translateY(0); }
+        }
+        .logo-section {
+            text-align: center;
+            margin-bottom: 2.5rem;
+        }
+        .logo-section img {
+            height: 54px;
+            margin-bottom: 1.25rem;
+        }
+        .logo-section h1 {
+            font-size: 2.25rem;
+            margin-bottom: 0.5rem;
+            letter-spacing: -2px;
+        }
+        .logo-section p {
+            color: var(--text-muted);
+            font-size: 0.95rem;
+            font-weight: 500;
+        }
+        .btn-auth {
+            width: 100%;
+            margin-top: 1rem;
+            height: 52px;
+            font-size: 1.05rem;
+            letter-spacing: 0.02em;
+        }
+        .auth-footer {
+            margin-top: 2rem;
+            text-align: center;
+            color: var(--text-muted);
+            font-size: 0.875rem;
+        }
+        .auth-footer a {
+            color: var(--accent-cyan);
+            text-decoration: none;
+            font-weight: 700;
+            margin-left: 4px;
+        }
+        .auth-footer a:hover {
+            text-decoration: underline;
+        }
+        .input-icon-wrapper {
+            position: relative;
+        }
+        .input-icon-wrapper i {
+            position: absolute;
+            left: 1.25rem;
+            top: 50%;
+            transform: translateY(-50%);
+            color: #475569;
+            transition: color 0.2s;
+        }
+        .form-input:focus + i {
+            color: var(--accent-blue);
+        }
+        .form-input {
+            padding-left: 3.25rem !important;
+        }
+    </style>
+</head>
+<body>
+
+    <div class="glass-card login-card">
+        <div class="logo-section">
+            <img src="{{ url_for('static', filename='img/logo.png') }}" alt="ASNVS Logo">
+            <h1>ASNVS</h1>
+            <p>Institutional Banking Protocol</p>
+        </div>
+
+        {% with messages = get_flashed_messages() %}
+            {% if messages %}
+                {% for message in messages %}
+                    <div style="background: rgba(239, 68, 68, 0.2); color: #FFA1A1; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 2rem; font-size: 0.9rem; font-weight: 600; display: flex; align-items: center; gap: 12px; border: 1px solid rgba(239, 68, 68, 0.3);">
+                        <i class="fas fa-shield-halved" style="font-size: 1.1rem;"></i>
+                        {{ message }}
+                    </div>
+                {% endfor %}
+            {% endif %}
+        {% endwith %}
+
+        <form method="POST">
+            <div class="form-group">
+                <label class="form-label">Terminal Identity</label>
+                <div class="input-icon-wrapper">
+                    <input class="form-input" type="text" name="username" placeholder="Enter username" required autocomplete="username">
+                    <i class="fas fa-terminal"></i>
+                </div>
+            </div>
+
+            <div class="form-group">
+                <label class="form-label">Master PIN</label>
+                <div class="input-icon-wrapper">
+                    <input class="form-input" type="password" name="pin" placeholder="••••••" required maxlength="6" autocomplete="current-password">
+                    <i class="fas fa-key"></i>
+                </div>
+            </div>
+
+            <button type="submit" class="btn btn-primary btn-auth">
+                Authorize Access <i class="fas fa-shield-check" style="margin-left: 8px;"></i>
+            </button>
+        </form>
+
+        <div class="auth-footer">
+            New Entity? <a href="/register">Initialize Protocol</a>
+        </div>
+    </div>
+
+</body>
+</html>
